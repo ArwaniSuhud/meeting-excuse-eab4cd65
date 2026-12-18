@@ -10,7 +10,19 @@ EXCUSE = (
 )
 
 
+def validate(excuse: str) -> None:
+    if "\n" in excuse or "\r" in excuse:
+        raise ValueError("excuse must be a single line")
+    if len(excuse.split()) > 20:
+        raise ValueError("excuse must be at most 20 words")
+    if len(excuse) > 150:
+        raise ValueError("excuse must be at most 150 characters")
+    if not excuse.strip():
+        raise ValueError("excuse must not be empty")
+
+
 def main() -> None:
+    validate(EXCUSE)
     target = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
     folder = os.path.dirname(target)
     if folder:
